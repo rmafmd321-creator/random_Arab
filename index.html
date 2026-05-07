@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>아랍어 이름 생성기</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #0b101e; /* 다크 네이비 */
+      color: #f0f4f8; /* 기본 밝은 텍스트 */
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    h1, h2 {
+      margin-top: 50px;
+      color: #4fd1ff; /* 형광 블루 */
+    }
+    .hidden { display: none; }
+    button {
+      margin: 15px;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #1f2a48;
+      color: #f0f4f8;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #29c7ac; /* 포인트 컬러 */
+      color: #0b101e;
+    }
+    .card {
+      margin: 30px auto;
+      padding: 20px;
+      width: 300px;
+      background-color: #161e32;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+    #result, #maleResult, #femaleResult {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #29c7ac; /* 이름은 형광 그린 */
+    }
+    #meaning, #maleMeaning, #femaleMeaning {
+      font-size: 18px;
+      color: #cbd5e0; /* 뜻은 은은한 회색 */
+    }
+  </style>
+</head>
+<body>
+  <!-- 첫 화면 -->
+  <div id="startPage">
+    <h1>어떤 성별의 이름을 원하십니까?</h1>
+    <button onclick="goToPage('male')">남자</button>
+    <button onclick="goToPage('female')">여자</button>
+  </div>
+
+  <!-- 남자 이름 화면 -->
+  <div id="malePage" class="hidden">
+    <h2>남자 이름 랜덤 생성</h2>
+    <button onclick="generateName('male')">랜덤 돌리기</button>
+    <div class="card">
+      <p id="maleResult"></p>
+      <p id="maleMeaning"></p>
+    </div>
+    <button onclick="goBack()">뒤로가기</button>
+  </div>
+
+  <!-- 여자 이름 화면 -->
+  <div id="femalePage" class="hidden">
+    <h2>여자 이름 랜덤 생성</h2>
+    <button onclick="generateName('female')">랜덤 돌리기</button>
+    <div class="card">
+      <p id="femaleResult"></p>
+      <p id="femaleMeaning"></p>
+    </div>
+    <button onclick="goBack()">뒤로가기</button>
+  </div>
+
+  <script>
+    // 남자 이름 데이터 (확장)
+    const maleNames = [
+      {name: "Amir", meaning: "번영"},
+      {name: "Jamal", meaning: "아름다움"},
+      {name: "Zaid", meaning: "풍부"},
+      {name: "Karim", meaning: "풍부한, 관대한"},
+      {name: "Hamza", meaning: "사자"},
+      {name: "Mustafa", meaning: "선택된 자"},
+      {name: "Ali", meaning: "웅대함"},
+      {name: "Nasser", meaning: "지지자, 조력자"},
+      {name: "Yosef", meaning: "선지자 요셉의 이름"},
+      {name: "Hasan", meaning: "멋진"},
+      {name: "Said", meaning: "행복한"},
+      {name: "Tariq", meaning: "별"},
+      {name: "Omar", meaning: "장수, 번영"},
+      {name: "Rashid", meaning: "올바른 길을 따르는 자"},
+      {name: "Ibrahim", meaning: "믿음의 조상"},
+      {name: "Khalid", meaning: "영원한"},
+      {name: "Malik", meaning: "왕, 주인"},
+      {name: "Salim", meaning: "평화로운"},
+      {name: "Fahd", meaning: "표범"},
+      {name: "Adnan", meaning: "영원히 거주하는 자"}
+    ];
+
+    // 여자 이름 데이터 (확장)
+    const femaleNames = [
+      {name: "Aisha", meaning: "생활, 삶"},
+      {name: "Amira", meaning: "공주님"},
+      {name: "Fatima", meaning: "익숙해지다"},
+      {name: "Amal", meaning: "희망"},
+      {name: "Mariam", meaning: "동정녀 마리아"},
+      {name: "Laila", meaning: "밤"},
+      {name: "Hana", meaning: "행복"},
+      {name: "Rania", meaning: "여왕"},
+      {name: "Zaina", meaning: "아름다운"},
+      {name: "Fairuz", meaning: "청록색"},
+      {name: "Maha", meaning: "아름다운 눈"},
+      {name: "Jasmira", meaning: "꽃"},
+      {name: "Yasmin", meaning: "재스민 꽃"},
+      {name: "Samira", meaning: "밤의 이야기꾼"},
+      {name: "Nadia", meaning: "희망"},
+      {name: "Salma", meaning: "평화로운"},
+      {name: "Huda", meaning: "올바른 인도"},
+      {name: "Noor", meaning: "빛"},
+      {name: "Layth", meaning: "사자(여성형)"},
+      {name: "Sahar", meaning: "새벽"}
+    ];
+
+    function goToPage(gender) {
+      document.getElementById("startPage").classList.add("hidden");
+      document.getElementById(gender + "Page").classList.remove("hidden");
+    }
+
+    function goBack() {
+      document.getElementById("malePage").classList.add("hidden");
+      document.getElementById("femalePage").classList.add("hidden");
+      document.getElementById("startPage").classList.remove("hidden");
+    }
+
+    function generateName(gender) {
+      let list = gender === 'female' ? femaleNames : maleNames;
+      let randomIndex = Math.floor(Math.random() * list.length);
+      let chosen = list[randomIndex];
+      document.getElementById(gender + "Result").innerText = chosen.name;
+      document.getElementById(gender + "Meaning").innerText = chosen.meaning;
+    }
+  </script>
+</body>
+</html>
